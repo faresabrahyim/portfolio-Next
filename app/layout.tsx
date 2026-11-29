@@ -1,0 +1,17 @@
+import './globals.css';
+import './project.css';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Fares Abrahyim — IT Engineer & React Frontend Developer',
+  description: 'Frontend developer portfolio: projects, skills, and ways to work together.',
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en" dir="ltr" suppressHydrationWarning>
+    <body data-theme="dark">
+      <script dangerouslySetInnerHTML={{ __html: `(()=>{const l=location.pathname.split('/')[1]==='ar'?'ar':'en';document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';let t;try{t=localStorage.getItem('folio-theme')}catch{}if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;document.body.setAttribute('data-theme',t)})()` }} />
+      {children}
+    </body>
+  </html>;
+}
