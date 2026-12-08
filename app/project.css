@@ -13,4 +13,25 @@
 .portrait-frame img{filter:saturate(.88) contrast(1.05) sepia(.06)}
 @media(prefers-reduced-motion:reduce){.portrait-frame{transform:none!important;will-change:auto}.portrait-frame img{transform:none!important}.portrait-orbit,.portrait-chip,.portrait-backdrop,.portrait-spark,.portrait-shine{animation:none!important}}
 @media(prefers-reduced-motion:reduce){.scroll-3d-panel,.scroll-3d-panel.is-3d-active{opacity:1;transform:none;filter:none;transition:none}}
+/* Project artwork, live status, and consistent section wide depth motion. */
+.art-three{background:linear-gradient(145deg,#c6e9c4,#517a57)}
+.art-four{background:linear-gradient(145deg,#c9c4ff,#6564ad)}
+.project-art{perspective:1000px}
+.project-thumb{transform:rotateX(3deg) rotateY(-2deg) scale(.96);transform-origin:center;filter:drop-shadow(0 20px 26px #09130c38)}
+.project-card:hover .project-thumb{transform:rotateX(0) rotateY(0) scale(1.025)}
+.project-live-badge{position:absolute;z-index:2;inset-inline-start:17px;top:17px;padding:8px 11px;border:1px solid #ffffff65;border-radius:999px;background:#101815d9;color:#d7ff9d;backdrop-filter:blur(12px);font-size:10px;font-weight:700;letter-spacing:.02em;box-shadow:0 8px 24px #0002}
+.project-live-badge:before{content:'';display:inline-block;width:6px;height:6px;margin-inline-end:7px;border-radius:50%;background:#a8f364;box-shadow:0 0 12px #a8f364}
+.project-live-badge.source-only{color:#fff}
+.project-live-badge.source-only:before{background:#b6aaff;box-shadow:0 0 12px #b6aaff}
+.hero,.section{transform-style:preserve-3d;backface-visibility:hidden}
+.project-card.scroll-3d-panel.is-3d-active:hover{transform:perspective(1100px) translateY(-7px) rotateX(2deg) rotateY(-1.5deg) scale(1.012)}
+.service.scroll-3d-panel.is-3d-active:hover,.background-card.scroll-3d-panel.is-3d-active:hover{transform:perspective(1100px) translateY(-6px) rotateX(2deg)}
+.contact-box.scroll-3d-panel.is-3d-active:hover{transform:perspective(1100px) rotateX(2deg) translateY(-5px)}
+@media(prefers-reduced-motion:reduce){.project-thumb{transform:none}.project-card.scroll-3d-panel.is-3d-active:hover,.service.scroll-3d-panel.is-3d-active:hover,.background-card.scroll-3d-panel.is-3d-active:hover,.contact-box.scroll-3d-panel.is-3d-active:hover{transform:none}}
 body[data-theme=dark]{--bg:#03050a;--surface:#0c121a;--ink:#f2f6fb;--muted:#98a7b5;--line:#202c38;--soft:#101923;background-image:radial-gradient(ellipse at 14% 24%,#12365a24,transparent 38%),radial-gradient(ellipse at 82% 68%,#4a28631c,transparent 34%);background-attachment:fixed}.portfolio-scene{opacity:1}body[data-theme=light] .portfolio-scene{opacity:.18}
+/* Live demo actions stay separate from the case-study link. */
+.project-live-link{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 20px 20px;padding:12px 15px;border:1px solid color-mix(in srgb,var(--lime) 44%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--lime) 9%,var(--surface));color:var(--lime);font-size:12px;font-weight:700;transition:background .2s,transform .2s,border-color .2s}.project-live-link:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--lime) 16%,var(--surface));border-color:var(--lime)}.project-live-link:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.art-five{background:linear-gradient(145deg,#d5f7a9,#a1dcdf)}.art-six{background:linear-gradient(145deg,#f1e2cf,#b7c9b6)}
+/* Brief CRT-style power-on reveal, shown once when the application mounts. */
+.tv-intro{position:fixed;inset:0;z-index:9999;pointer-events:none;background:#03050a;overflow:hidden;animation:tv-screen-on .9s cubic-bezier(.18,.76,.24,1) both}.tv-intro-glow{position:absolute;inset:0;background:radial-gradient(ellipse at center,#d9ff9d 0,#9be8ff55 7%,transparent 50%);opacity:0;animation:tv-glow .9s ease-out both}.tv-intro-scanlines{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 3px,#c8e7ff0b 4px,#00000014 5px);opacity:.6;mix-blend-mode:screen}@keyframes tv-screen-on{0%{clip-path:inset(49.8% 0 49.8% 0 round 50%);filter:brightness(3)}18%{clip-path:inset(49.2% 0 49.2% 0 round 45%);filter:brightness(2)}48%{clip-path:inset(0 0 0 0 round 4%);filter:brightness(1.45)}72%{clip-path:inset(0);filter:brightness(1)}100%{opacity:0;clip-path:inset(0)}}@keyframes tv-glow{0%,15%{opacity:.95}38%{opacity:.45}70%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.tv-intro{display:none!important;animation:none!important}.tv-intro-glow{animation:none!important}}
