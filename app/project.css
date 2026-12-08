@@ -104,3 +104,14 @@ body[data-theme=dark]{--bg:#03050a;--surface:#0c121a;--ink:#f2f6fb;--muted:#98a7
 @keyframes skill-chip-in{from{opacity:0;transform:translateY(20px) rotateX(62deg) scale(.84)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
 @media(max-width:760px){.orbit-3d-rig{height:370px}.hero-3d-word:hover{transform:translate3d(0,-2px,10px) scale(1.035)}.hero-3d-copy:hover{transform:scale(1.01)}.metric:hover{transform:translateY(-2px) scale(1.035)}}
 @media(prefers-reduced-motion:reduce){.hero-3d-word,.hero-3d-label,.hero-3d-copy,.hero-buttons .button,.metric,.orbit-3d-rig,.skill-pill{transition:none!important;animation:none!important;transform:none!important;will-change:auto}.orbit-3d-rig .skill-orbit{animation:none!important}.orbit-3d-rig .orbit-center{animation:none!important}.orbit-3d-rig .orbit-item{animation:none!important}.skills-copy.visible .skill-pill{animation:none!important}}
+/* The toolkit chips also float in a shallow 3D field before hover. */
+.orbit-stage{overflow:clip}
+.skill-list{position:relative;overflow:visible;perspective:1050px;transform-style:preserve-3d}
+.skill-pill{--skill-yaw:-4deg;--skill-pitch:3deg;--skill-depth:12px;--skill-delay:0s;position:relative;transform:perspective(850px) rotateX(var(--skill-pitch)) rotateY(var(--skill-yaw)) translateZ(var(--skill-depth));background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 91%,white 9%),var(--surface));box-shadow:0 9px 22px #0003,inset 0 1px #ffffff12;animation:skill-pill-float 4.8s ease-in-out var(--skill-delay) infinite}
+.skill-pill:nth-child(3n){--skill-yaw:4deg;--skill-pitch:-2deg;--skill-depth:17px}
+.skill-pill:nth-child(3n + 1){--skill-delay:-1.4s}
+.skill-pill:nth-child(3n + 2){--skill-delay:-2.8s;--skill-depth:8px}
+.skills-copy.visible .skill-pill{animation:skill-pill-float 4.8s ease-in-out var(--skill-delay) infinite}
+.skill-pill:hover,.skill-pill:focus-visible{transform:perspective(850px) translateZ(34px) rotateX(-15deg) rotateY(9deg) scale(1.14);box-shadow:0 20px 42px #0005,0 0 30px color-mix(in srgb,var(--lime) 48%,transparent),inset 0 1px #ffffff45}
+@keyframes skill-pill-float{0%,100%{translate:0 0 0}50%{translate:0 -5px 0}}
+@media(prefers-reduced-motion:reduce){.skill-pill,.skills-copy.visible .skill-pill{animation:none!important;translate:none!important}.orbit-stage{overflow:hidden}}
