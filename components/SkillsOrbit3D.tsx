@@ -61,8 +61,9 @@ function SkillToken({ label, index, total, radiusX, radiusZ }: SkillTokenProps) 
 function SkillScene({ skills }: { skills: string[] }) {
   const carousel = useRef<THREE.Group>(null);
   const { viewport } = useThree();
-  const radiusZ = 3.45;
-  const radiusX = Math.min(10.6, Math.max(3.65, viewport.width * 0.46));
+  const compact = viewport.width < 12;
+  const radiusZ = compact ? Math.min(1.65, viewport.width * 0.18) : 2.7;
+  const radiusX = compact ? viewport.width * 0.34 : Math.min(9.8, viewport.width * 0.43);
 
   useFrame(({ clock }, delta) => {
     if (!carousel.current) return;
@@ -113,6 +114,12 @@ export default function SkillsOrbit3D({ skills }: { skills: readonly string[] })
       camera={{ position: [0, 4.25, 15], fov: 36, near: 0.1, far: 80 }}
       gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
       aria-label="Three dimensional rotating frontend skills"
+      onCreated={({ camera, size }) => {
+        camera.position.set(0, size.width < 520 ? 1.15 : 2.2, size.width < 520 ? 10 : 15);
+        if (camera instanceof THREE.PerspectiveCamera) camera.fov = size.width < 520 ? 43 : 36;
+        camera.lookAt(0, 0, 0);
+        if (camera instanceof THREE.PerspectiveCamera) camera.updateProjectionMatrix();
+      }}
     >
       <SkillScene skills={[...skills]} />
     </Canvas>
