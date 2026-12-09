@@ -54,7 +54,7 @@ export default function ProjectDetail({ locale, project }: { locale: Locale; pro
   return <><PortfolioScene/><main className="project-detail" dir={rtl ? 'rtl' : 'ltr'}>
     <div className="container">
       <header className="topbar detail-topbar">
-        <Link className="brand" href={`/${locale}`}><span className="brand-mark">F.</span><span>Fares Abrahyim</span></Link>
+        <Link className="brand" href={`/${locale}`}><span className="brand-mark">F.</span><span>Fares Ibrahyim</span></Link>
         <div className="detail-head-actions">
           <Link className="back-link" href={`/${locale}#projects`}>{rtl ? <ArrowRight size={16}/> : <ArrowLeft size={16}/>} {t.back}</Link>
           <button className="icon-button" onClick={toggleTheme} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}>{dark ? <Sun size={16}/> : <Moon size={16}/>}</button>
@@ -69,7 +69,7 @@ export default function ProjectDetail({ locale, project }: { locale: Locale; pro
       <section className="detail-story"><article className="story-main fade-up"><span className="section-kicker">{t.overview}</span><h2>{project.name}</h2><p>{project.overview}</p><div className="story-image"><img src={project.image} alt={`${t.preview}: ${project.name}`} loading="lazy" /></div></article><aside className="story-aside"><div className="story-note fade-up"><span className="story-number">01</span><h3>{t.challenge}</h3><p>{project.challenge}</p></div><div className="story-note fade-up"><span className="story-number">02</span><h3>{t.solution}</h3><p>{project.solution}</p></div><div className="stack-card fade-up"><div className="service-icon"><Code2 size={18}/></div><h3>{t.stack}</h3><div className="tags">{project.tags.map(tag => <span className="tag" key={tag}>{tag}</span>)}</div></div></aside></section>
       <Link className={`next-project ${next.art}`} href={`/${locale}/projects/${next.slug}`}><div><span>{t.next}</span><h2>{next.name}</h2></div><span className="next-icon">{rtl ? <ArrowLeft size={22}/> : <ArrowUpRight size={22}/>}</span></Link>
       <section className="detail-contact"><div><span className="section-kicker">{t.contact}</span><h2>{t.contactText}</h2></div><a className="button primary" href="mailto:faresabrahyim@gmail.com">{t.start}<ArrowUpRight size={16}/></a></section>
-      <footer className="footer"><span>© 2026 Fares Abrahyim · Designed & built with care</span><Link className="text-link" href={`/${locale}#projects`}>{t.all}</Link></footer>
+      <footer className="footer"><span>© 2026 Fares Ibrahyim · Designed & built with care</span><Link className="text-link" href={`/${locale}#projects`}>{t.all}</Link></footer>
     </div>
   </main></>;
 }

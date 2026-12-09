@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale, slug } = await params;
   if (locale !== 'en' && locale !== 'ar') return {};
   const project = projects[locale].find(item => item.slug === slug);
-  return project ? { title: `${project.name} — Fares Abrahyim`, description: project.desc } : {};
+  return project ? { title: `${project.name} — Fares Ibrahyim`, description: project.desc } : {};
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {

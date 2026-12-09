@@ -125,7 +125,23 @@ html,body{overflow-x:clip}
 .skill-3d-core-label{display:block;padding:12px 16px;border:1px solid #ffffff50;border-radius:15px;background:#0e171add;box-shadow:0 0 34px #b7e96c4d;color:#c1f36b;font-size:12px;font-weight:800;line-height:1.6;letter-spacing:.11em;text-align:center;white-space:nowrap;backdrop-filter:blur(12px);pointer-events:none}
 .skill-3d-core-label b{color:#eef6e4;font-size:9px;letter-spacing:.08em}
 .skills-accessible-list{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.cv-skill-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 12px}
+.cv-skill-group{min-width:0;padding:20px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--surface) 82%,transparent);transform-style:preserve-3d;transition:transform .3s,border-color .3s,box-shadow .3s}
+.cv-skill-group:hover{transform:translateY(-4px) rotateX(2deg);border-color:color-mix(in srgb,var(--lime) 50%,var(--line));box-shadow:var(--shadow)}
+.cv-skill-group h3{margin:0 0 13px;font-size:14px;line-height:1.45}
+.cv-skill-group>div{display:flex;flex-wrap:wrap;gap:7px}
+.cv-skill-chip{display:inline-flex;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--muted);font-size:11px;line-height:1.25;transition:transform .22s,color .22s,border-color .22s,box-shadow .22s}
+.cv-skill-chip:hover{transform:translateY(-2px) translateZ(8px);color:var(--text);border-color:var(--lime);box-shadow:0 0 18px color-mix(in srgb,var(--lime) 20%,transparent)}
+.cv-skill-group:nth-child(3n+2){transform:translateY(10px)}
+.cv-skill-group:nth-child(3n+2):hover{transform:translateY(5px) rotateX(2deg)}
+.cv-skill-group:nth-child(3n){transform:translateY(-6px)}
+.cv-skill-group:nth-child(3n):hover{transform:translateY(-10px) rotateX(2deg)}
+.background-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:760px){.skills-3d-stage,.skills-3d-loading{height:390px}.skills-3d-stage:before{opacity:.18}.skill-3d-label{padding:8px 10px;font-size:10px}.skill-3d-core-label{padding:9px 12px;font-size:10px}}
+@media(max-width:760px){.cv-skill-groups{grid-template-columns:1fr;gap:10px}.cv-skill-group:nth-child(n){transform:none}.cv-skill-group:nth-child(n):hover{transform:translateY(-3px)}}
+.background-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.background-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.cv-skill-group,.cv-skill-group:nth-child(n),.cv-skill-chip{transition:none;transform:none!important}.cv-skill-group:hover,.cv-skill-group:nth-child(n):hover,.cv-skill-chip:hover{transform:none!important}}
 /* CV skills ride a rotating 3D carousel, entering from the right and leaving left. */
 .skill-carousel{position:relative;width:min(100%,440px);margin:24px auto 0;perspective:1100px;transform-style:preserve-3d;overflow:clip}
 .skill-carousel .skill-list{position:relative;display:block;width:100%;height:370px;margin:0;perspective:none;transform-style:preserve-3d;animation:skill-carousel-rtl 27s linear infinite}

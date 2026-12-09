@@ -4,8 +4,8 @@ import type { Metadata } from 'next';
 import TvIntro from '@/components/TvIntro';
 
 export const metadata: Metadata = {
-  title: 'Fares Abrahyim — IT Engineer & React Frontend Developer',
-  description: 'Frontend developer portfolio: projects, skills, and ways to work together.',
+  title: 'Fares Ibrahyim — IT Engineer & Front-End Developer',
+  description: 'IT Engineer and front-end developer building responsive React and Next.js applications with an interest in 3D and motion.',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
