@@ -67,7 +67,7 @@ export default function ProjectScroller({ locale, labels }: { locale: Locale; la
   const DirectionIcon = locale === 'ar' ? ArrowLeft : ArrowRight;
   const PreviousIcon = locale === 'ar' ? ArrowRight : ArrowLeft;
 
-  return <div className="project-showcase fade-up" ref={showcaseRef} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+  return <div className="project-showcase" ref={showcaseRef} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
     <aside className="project-showcase-aside">
       <div className="project-showcase-index">{number(active + 1)}</div>
       <span className="section-kicker">{labels.kicker}</span>
