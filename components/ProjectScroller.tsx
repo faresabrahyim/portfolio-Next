@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { ArrowDown, ArrowUpRight, ExternalLink } from 'lucide-react';
 import { projects } from '@/data/projects';
@@ -9,7 +9,10 @@ type Locale = 'en' | 'ar';
 type Project = (typeof projects.en)[number] | (typeof projects.ar)[number];
 
 export default function ProjectScroller({ locale, labels }: { locale: Locale; labels: { details: string; live: string; scroll: string } }) {
+  const showcaseRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
+  const slidesRef = useRef<Array<HTMLElement | null>>([]);
+  const wheelLockRef = useRef(0);
   const [active, setActive] = useState(0);
   const items = useMemo<Project[]>(() => {
     const list = [...projects[locale]] as Project[];
@@ -19,21 +22,47 @@ export default function ProjectScroller({ locale, labels }: { locale: Locale; la
   }, [locale]);
 
   const goTo = (index: number) => {
-    const rail = railRef.current;
-    if (!rail) return;
+    if (!railRef.current) return;
     const nextIndex = Math.max(0, Math.min(items.length - 1, index));
-    rail.scrollTo({ top: nextIndex * rail.clientHeight, behavior: 'smooth' });
+    slidesRef.current[nextIndex]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     setActive(nextIndex);
   };
 
-  return <div className="project-showcase fade-up">
+  useEffect(() => {
+    const showcase = showcaseRef.current;
+    const rail = railRef.current;
+    if (!showcase || !rail) return;
+    const onWheel = (event: WheelEvent) => {
+      if (Math.abs(event.deltaY) < 18) return;
+      const first = slidesRef.current[0];
+      if (!first) return;
+      const beforeShowcase = window.scrollY < first.getBoundingClientRect().top + window.scrollY - 45;
+      const current = beforeShowcase ? -1 : slidesRef.current.reduce((last, slide, index) => {
+        if (slide && slide.getBoundingClientRect().top <= 100) return index;
+        return last;
+      }, -1);
+      const next = current + (event.deltaY > 0 ? 1 : -1);
+      if (next < 0 || next >= items.length) return;
+      event.preventDefault();
+      if (performance.now() - wheelLockRef.current < 720) return;
+      wheelLockRef.current = performance.now();
+      goTo(next);
+    };
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting && entry.intersectionRatio >= .35) {
+        const index = slidesRef.current.indexOf(entry.target as HTMLElement);
+        if (index >= 0) setActive(index);
+      }
+    }), { threshold: [.35, .55, .75], rootMargin: '-8% 0px -8% 0px' });
+    slidesRef.current.forEach(slide => slide && observer.observe(slide));
+    showcase.addEventListener('wheel', onWheel, { passive: false });
+    return () => { showcase.removeEventListener('wheel', onWheel); observer.disconnect(); };
+  }, [items.length]);
+
+  return <div className="project-showcase fade-up" ref={showcaseRef}>
     <div className="project-showcase-top"><span>{locale === 'ar' ? 'تجربة المشاريع' : 'PROJECT EXPERIENCE'}</span><span>{locale === 'ar' ? 'اسحب للانتقال بين المشاريع' : 'SCROLL TO EXPLORE'}</span></div>
-    <div className="project-rail" ref={railRef} dir="ltr" aria-label={locale === 'ar' ? 'معرض المشاريع' : 'Project showcase'} onScroll={event => {
-      const rail = event.currentTarget;
-      const index = Math.round(rail.scrollTop / rail.clientHeight);
-      setActive(Math.max(0, Math.min(items.length - 1, index)));
-    }}>
-      {items.map((project, index) => <article className="project-slide" key={project.slug} aria-label={`${index + 1} of ${items.length}: ${project.name}`}>
+    <div className="project-rail" ref={railRef} dir="ltr" aria-label={locale === 'ar' ? 'معرض المشاريع' : 'Project showcase'}>
+      {items.map((project, index) => <article className={`project-slide${active === index ? ' is-project-active' : ''}`} key={project.slug} ref={node => { slidesRef.current[index] = node; }} aria-label={`${index + 1} of ${items.length}: ${project.name}`}>
         <div className={`project-slide-art ${project.art}`} style={{ '--slide-index': index } as CSSProperties}>
           <div className="project-slide-orbit" aria-hidden="true"/>
           <div className="project-slide-image-frame"><img src={project.image} alt={`${project.name} project preview`} loading={index < 2 ? 'eager' : 'lazy'}/></div>
