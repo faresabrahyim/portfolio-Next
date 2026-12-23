@@ -11,6 +11,7 @@ function SkillToken({ label, index, total, radius, active, onActiveChange }: {
 }) {
   const token = useRef<THREE.Group>(null);
   const labelElement = useRef<HTMLButtonElement>(null);
+  const tokenMaterial = useRef<THREE.MeshPhysicalMaterial>(null);
   const worldPosition = useRef(new THREE.Vector3());
   const angle = (index / total) * Math.PI * 2;
   const width = Math.max(1.34, Math.min(1.92, 0.58 + label.length * 0.045));
@@ -20,6 +21,10 @@ function SkillToken({ label, index, total, radius, active, onActiveChange }: {
     token.current.getWorldPosition(worldPosition.current);
     const front = THREE.MathUtils.smoothstep(worldPosition.current.z, -3.8, 2.4);
     const focus = Math.max(front, active ? 1 : 0);
+    if (tokenMaterial.current) {
+      tokenMaterial.current.opacity = 0.025 + focus * 0.2;
+      tokenMaterial.current.emissiveIntensity = active ? 0.55 : 0.025 + front * 0.08;
+    }
     labelElement.current.style.opacity = String(0.14 + focus * 0.86);
     labelElement.current.style.filter = `blur(${(1 - focus) * 1.1}px)`;
     labelElement.current.style.transform = `scale(${0.9 + focus * 0.12})`;
@@ -32,7 +37,7 @@ function SkillToken({ label, index, total, radius, active, onActiveChange }: {
   return <group ref={token} position={[Math.sin(angle) * radius, Math.cos(angle) * radius, 0]}>
     <mesh>
       <boxGeometry args={[width, 0.48, 0.15]}/>
-      <meshPhysicalMaterial color="#17231c" emissive="#a8de4d" emissiveIntensity={active ? 0.75 : 0.12} metalness={0.5} roughness={0.24} clearcoat={1}/>
+      <meshPhysicalMaterial ref={tokenMaterial} color="#0f1619" emissive="#a8de4d" emissiveIntensity={0.03} metalness={0.5} roughness={0.24} clearcoat={1} transparent opacity={0.04}/>
     </mesh>
     <Html center position={[0, 0, 0.12]} distanceFactor={9} zIndexRange={[12, 0]}>
       <button
@@ -55,14 +60,15 @@ function SkillScene({ skills, active, onActiveChange, reducedMotion }: {
 }) {
   const wheel = useRef<THREE.Group>(null);
   const angle = useRef(-0.2);
-  const radius = 3.55;
+  const radius = 3.85;
 
   useFrame((_, delta) => {
     if (!wheel.current || reducedMotion) return;
     const speed = active >= 0 ? 0.035 : 0.085;
     angle.current += delta * speed;
-    wheel.current.rotation.y = THREE.MathUtils.damp(wheel.current.rotation.y, angle.current, 2, delta);
-    wheel.current.rotation.x = Math.sin(angle.current * 0.32) * 0.035;
+    wheel.current.rotation.y = 0.1;
+    wheel.current.rotation.x = 0.08;
+    wheel.current.rotation.z = angle.current;
   });
 
   return <>
@@ -115,5 +121,11 @@ export default function SkillsOrbit3D({ skills, locale = 'en' }: { skills: reado
     camera={{ position: [0, 0, 14], fov: 36, near: 0.1, far: 50 }}
     gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
     aria-label={locale === 'ar' ? 'مدار ثلاثي الأبعاد للمهارات التقنية' : 'Three dimensional orbit of technical skills'}
+    onCreated={({ camera, size }) => {
+      if (!(camera instanceof THREE.PerspectiveCamera)) return;
+      camera.position.z = size.width < 520 ? 18 : 14;
+      camera.fov = size.width < 520 ? 38 : 36;
+      camera.updateProjectionMatrix();
+    }}
   ><SkillScene skills={[...skills]} active={active} onActiveChange={setActive} reducedMotion={reducedMotion}/></Canvas>;
 }
