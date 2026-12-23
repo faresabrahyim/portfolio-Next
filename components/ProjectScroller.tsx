@@ -14,6 +14,7 @@ export default function ProjectScroller({ locale, labels }: { locale: Locale; la
   const slidesRef = useRef<Array<HTMLElement | null>>([]);
   const wheelLockRef = useRef(0);
   const activeRef = useRef(0);
+  const activeEnteredAtRef = useRef(0);
   const touchStartRef = useRef<number | null>(null);
   const [active, setActive] = useState(0);
   const [direction, setDirection] = useState<'next' | 'previous'>('next');
@@ -29,6 +30,7 @@ export default function ProjectScroller({ locale, labels }: { locale: Locale; la
     if (nextIndex === activeRef.current) return;
     setDirection(nextIndex > activeRef.current ? 'next' : 'previous');
     activeRef.current = nextIndex;
+    activeEnteredAtRef.current = performance.now();
     setActive(nextIndex);
   };
 
@@ -40,7 +42,14 @@ export default function ProjectScroller({ locale, labels }: { locale: Locale; la
       if (Math.abs(event.deltaY) < 18) return;
       const current = activeRef.current;
       const next = current + (event.deltaY > 0 ? 1 : -1);
-      if (next < 0 || next >= items.length) return;
+      if (next < 0) return;
+      if (next >= items.length) {
+        // Let the final card complete its 3D reveal before normal page scroll can continue.
+        if (event.deltaY > 0 && current === items.length - 1 && performance.now() - activeEnteredAtRef.current < 1050) {
+          event.preventDefault();
+        }
+        return;
+      }
       event.preventDefault();
       if (performance.now() - wheelLockRef.current < 720) return;
       wheelLockRef.current = performance.now();
