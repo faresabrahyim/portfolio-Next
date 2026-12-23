@@ -141,6 +141,15 @@ body[data-theme=dark]{--bg:#03050a;--surface:#0c121a;--ink:#f2f6fb;--muted:#98a7
 .project-slide-image-frame{height:auto;aspect-ratio:16/9;background:radial-gradient(ellipse at 50% 42%,#fff 0,#e8e7e3 70%,#d6d4ce 100%);box-shadow:0 28px 75px #0007,0 0 0 1px #ffffff20}
 .project-slide-image-frame img{object-fit:contain;object-position:center;filter:drop-shadow(0 12px 22px #0003)}
 @media(max-width:760px){.project-slide-image-frame{height:auto;aspect-ratio:16/9}}
+.portrait-visual:before{content:'';position:absolute;width:78%;height:76%;inset-inline-start:10%;top:12%;z-index:0;border-radius:50%;background:radial-gradient(ellipse,color-mix(in srgb,var(--lime) 25%,transparent),transparent 68%);filter:blur(22px);pointer-events:none}
+.portrait-backdrop{background:linear-gradient(150deg,#ffe69a,#b87818 64%,#402b0d);box-shadow:0 25px 65px color-mix(in srgb,var(--lime) 18%,transparent)}
+.portrait-frame{width:min(82%,365px);height:460px;border-width:6px;border-color:color-mix(in srgb,var(--surface) 88%,white);border-radius:190px 190px 25px 25px;box-shadow:0 35px 90px #0005,0 0 0 1px color-mix(in srgb,var(--lime) 28%,transparent),0 0 48px color-mix(in srgb,var(--lime) 13%,transparent)}
+.portrait-frame img{object-position:center 26%;transform:translateZ(8px) scale(1.28);filter:saturate(1.08) contrast(1.08) brightness(.99)}
+.portrait-frame:hover img{transform:translateZ(8px) scale(1.34)}
+.portrait-shine{background:radial-gradient(ellipse at var(--spot-x) var(--spot-y),#ffffff35,transparent 34%),linear-gradient(145deg,#ffffff2b,transparent 44%,#5b3c101a);mix-blend-mode:soft-light}
+.portrait-caption strong{color:#ffe18a}
+.portrait-spark{box-shadow:0 0 16px 4px #ffc928;}
+@media(max-width:760px){.portrait-frame{width:min(84%,322px);height:392px;border-radius:165px 165px 22px 22px}.portrait-frame img{object-position:center 26%;transform:translateZ(8px) scale(1.3)}.portrait-frame:hover img{transform:translateZ(8px) scale(1.34)}}
 
 /* Hero typography reacts like a lit, dimensional surface. */
 .hero-copy{perspective:1100px;transform-style:preserve-3d}
