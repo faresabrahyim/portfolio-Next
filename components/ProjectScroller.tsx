@@ -25,8 +25,8 @@ export default function ProjectScroller({ locale, labels }: { locale: Locale; la
   const [revealed, setRevealed] = useState<Set<number>>(() => new Set([0]));
   const items = useMemo<Project[]>(() => {
     const list = [...projects[locale]] as Project[];
-    const watchIndex = list.findIndex(project => project.slug === 'athena');
-    if (watchIndex > 0) list.unshift(...list.splice(watchIndex, 1));
+    const featuredIndex = list.findIndex(project => project.slug === 'meridian');
+    if (featuredIndex > 0) list.unshift(...list.splice(featuredIndex, 1));
     return list;
   }, [locale]);
 
