@@ -1,127 +1,119 @@
 'use client';
 
-import { useRef } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Html, RoundedBox, Sparkles } from '@react-three/drei';
+import { useEffect, useRef, useState } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { Html, Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
 
-type SkillTokenProps = {
-  label: string;
-  index: number;
-  total: number;
-  radiusX: number;
-  radiusZ: number;
-};
-
-function SkillToken({ label, index, total, radiusX, radiusZ }: SkillTokenProps) {
+function SkillToken({ label, index, total, radius, active, onActiveChange }: {
+  label: string; index: number; total: number; radius: number; active: boolean;
+  onActiveChange: (index: number) => void;
+}) {
   const token = useRef<THREE.Group>(null);
-  const labelElement = useRef<HTMLSpanElement>(null);
+  const labelElement = useRef<HTMLButtonElement>(null);
   const worldPosition = useRef(new THREE.Vector3());
   const angle = (index / total) * Math.PI * 2;
-  const width = Math.max(1.42, Math.min(2.05, 0.72 + label.length * 0.055));
+  const width = Math.max(1.34, Math.min(1.92, 0.58 + label.length * 0.045));
 
-  useFrame(({ clock }) => {
-    if (!token.current) return;
-    token.current.position.y = Math.sin(clock.elapsedTime * 1.15 + index * 0.8) * 0.11;
-    if (!labelElement.current) return;
+  useFrame(() => {
+    if (!token.current || !labelElement.current) return;
     token.current.getWorldPosition(worldPosition.current);
-    const front = THREE.MathUtils.smoothstep(worldPosition.current.z, -2.8, 2.2);
-    labelElement.current.style.opacity = String(0.14 + front * 0.86);
-    labelElement.current.style.filter = `blur(${(1 - front) * 1.3}px)`;
+    const front = THREE.MathUtils.smoothstep(worldPosition.current.z, -3.8, 2.4);
+    const focus = Math.max(front, active ? 1 : 0);
+    labelElement.current.style.opacity = String(0.14 + focus * 0.86);
+    labelElement.current.style.filter = `blur(${(1 - focus) * 1.1}px)`;
+    labelElement.current.style.transform = `scale(${0.9 + focus * 0.12})`;
+    labelElement.current.style.borderColor = active || front > 0.76 ? '#d8ff92' : '#b4e96370';
+    labelElement.current.style.boxShadow = active || front > 0.76
+      ? '0 0 34px #b4e96370, 0 16px 34px #0008, inset 0 1px #fff6'
+      : '0 10px 28px #0007, inset 0 1px #ffffff2b';
   });
 
-  return (
-    <group
-      ref={token}
-      position={[Math.sin(angle) * radiusX, 0, Math.cos(angle) * radiusZ]}
-      rotation={[0, angle, 0]}
-    >
-      <RoundedBox args={[width, 0.52, 0.14]} radius={0.13} smoothness={5} castShadow receiveShadow>
-        <meshStandardMaterial
-          color="#111a24"
-          metalness={0.72}
-          roughness={0.27}
-          emissive="#9acb46"
-          emissiveIntensity={0.13}
-        />
-      </RoundedBox>
-      <mesh position={[0, 0, 0.076]}>
-        <planeGeometry args={[width - 0.08, 0.44]} />
-        <meshBasicMaterial color="#16231c" transparent opacity={0.9} />
+  return <group ref={token} position={[Math.sin(angle) * radius, Math.cos(angle) * radius, 0]}>
+    <mesh>
+      <boxGeometry args={[width, 0.48, 0.15]}/>
+      <meshPhysicalMaterial color="#17231c" emissive="#a8de4d" emissiveIntensity={active ? 0.75 : 0.12} metalness={0.5} roughness={0.24} clearcoat={1}/>
+    </mesh>
+    <Html center position={[0, 0, 0.12]} distanceFactor={9} zIndexRange={[12, 0]}>
+      <button
+        ref={labelElement}
+        type="button"
+        className="skill-3d-label"
+        aria-pressed={active}
+        aria-label={`${label} skill`}
+        onPointerEnter={() => onActiveChange(index)}
+        onPointerLeave={() => onActiveChange(-1)}
+        onFocus={() => onActiveChange(index)}
+        onBlur={() => onActiveChange(-1)}
+      ><b>{String(index + 1).padStart(2, '0')}</b>{label}</button>
+    </Html>
+  </group>;
+}
+
+function SkillScene({ skills, active, onActiveChange, reducedMotion }: {
+  skills: string[]; active: number; onActiveChange: (index: number) => void; reducedMotion: boolean;
+}) {
+  const wheel = useRef<THREE.Group>(null);
+  const angle = useRef(-0.2);
+  const radius = 3.55;
+
+  useFrame((_, delta) => {
+    if (!wheel.current || reducedMotion) return;
+    const speed = active >= 0 ? 0.035 : 0.085;
+    angle.current += delta * speed;
+    wheel.current.rotation.y = THREE.MathUtils.damp(wheel.current.rotation.y, angle.current, 2, delta);
+    wheel.current.rotation.x = Math.sin(angle.current * 0.32) * 0.035;
+  });
+
+  return <>
+    <ambientLight intensity={1.1}/>
+    <pointLight position={[-5, 4, 7]} intensity={42} color="#ddff9e"/>
+    <pointLight position={[5, -3, 3]} intensity={24} color="#80cfff"/>
+    <Sparkles count={64} scale={[11, 10, 7]} size={1.5} speed={reducedMotion ? 0 : 0.2} color="#d7ffa0"/>
+    <group ref={wheel}>
+      <mesh>
+        <torusGeometry args={[radius, 0.014, 10, 180]}/>
+        <meshStandardMaterial color="#b7eb63" emissive="#8bb647" emissiveIntensity={0.32} metalness={0.55} roughness={0.28}/>
       </mesh>
-      <Html center position={[0, 0, 0.105]} distanceFactor={8}>
-        <span ref={labelElement} className="skill-3d-label">
-          <b>{String(index + 1).padStart(2, '0')}</b>{label}
-        </span>
-      </Html>
-    </group>
-  );
-}
-
-function SkillScene({ skills }: { skills: string[] }) {
-  const carousel = useRef<THREE.Group>(null);
-  const { viewport } = useThree();
-  const compact = viewport.width < 12;
-  const radiusZ = compact ? Math.min(1.65, viewport.width * 0.18) : 2.7;
-  const radiusX = compact ? viewport.width * 0.34 : Math.min(9.8, viewport.width * 0.43);
-
-  useFrame(({ clock }, delta) => {
-    if (!carousel.current) return;
-    carousel.current.rotation.y -= delta * 0.26;
-    carousel.current.rotation.x = Math.sin(clock.elapsedTime * 0.28) * 0.075;
-    carousel.current.rotation.z = Math.sin(clock.elapsedTime * 0.19) * 0.025;
-  });
-
-  return (
-    <>
-      <ambientLight intensity={1.05} />
-      <pointLight position={[-4, 5, 8]} intensity={45} color="#dcff9e" />
-      <pointLight position={[7, -2, 2]} intensity={30} color="#85dfff" />
-      <Sparkles count={90} scale={[22, 7, 12]} size={1.5} speed={0.28} color="#d7ffa0" />
-      <group ref={carousel}>
-        <group rotation={[Math.PI / 2, 0, 0]} scale={[radiusX, radiusZ, 1]}>
-          <mesh>
-            <torusGeometry args={[1, 0.006, 10, 200]} />
-            <meshBasicMaterial color="#c1f36b" transparent opacity={0.55} />
-          </mesh>
-        </group>
-        {skills.map((skill, index) => (
-          <SkillToken key={skill} label={skill} index={index} total={skills.length} radiusX={radiusX} radiusZ={radiusZ} />
-        ))}
-        <group position={[0, 0, 0.1]}>
-          <mesh>
-            <icosahedronGeometry args={[0.73, 2]} />
-            <meshPhysicalMaterial color="#c1f36b" emissive="#7cae39" emissiveIntensity={0.52} metalness={0.55} roughness={0.2} clearcoat={1} />
-          </mesh>
-          <mesh scale={1.35}>
-            <icosahedronGeometry args={[0.73, 1]} />
-            <meshBasicMaterial color="#c1f36b" wireframe transparent opacity={0.22} />
-          </mesh>
-          <Html center position={[0, 0, 0.88]} distanceFactor={8}>
-            <span className="skill-3d-core-label">FRONTEND<br/><b>IT · REACT</b></span>
-          </Html>
-        </group>
+      <mesh scale={1.035}>
+        <torusGeometry args={[radius, 0.006, 8, 180]}/>
+        <meshBasicMaterial color="#c1f36b" transparent opacity={0.24}/>
+      </mesh>
+      {skills.map((skill, index) => <SkillToken key={skill} label={skill} index={index} total={skills.length} radius={radius} active={active === index} onActiveChange={onActiveChange}/>) }
+      <group position={[0, 0, 0.06]}>
+        <mesh>
+          <icosahedronGeometry args={[0.72, 2]}/>
+          <meshPhysicalMaterial color="#c1f36b" emissive="#7cae39" emissiveIntensity={0.52} metalness={0.55} roughness={0.2} clearcoat={1}/>
+        </mesh>
+        <mesh scale={1.35}>
+          <icosahedronGeometry args={[0.72, 1]}/>
+          <meshBasicMaterial color="#c1f36b" wireframe transparent opacity={0.22}/>
+        </mesh>
+        <Html center position={[0, 0, 0.88]} distanceFactor={8}>
+          <span className="skill-3d-core-label">FRONTEND<br/><b>IT · REACT</b></span>
+        </Html>
       </group>
-    </>
-  );
+    </group>
+  </>;
 }
 
-export default function SkillsOrbit3D({ skills }: { skills: readonly string[] }) {
-  return (
-    <Canvas
-      className="skills-3d-canvas"
-      dpr={[1, 1.5]}
-      camera={{ position: [0, 4.25, 15], fov: 36, near: 0.1, far: 80 }}
-      gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
-      aria-label="Three dimensional rotating frontend skills"
-      onCreated={({ camera, size }) => {
-        camera.position.set(0, size.width < 520 ? 1.15 : 2.2, size.width < 520 ? 10 : 15);
-        if (camera instanceof THREE.PerspectiveCamera) camera.fov = size.width < 520 ? 43 : 36;
-        camera.lookAt(0, 0, 0);
-        if (camera instanceof THREE.PerspectiveCamera) camera.updateProjectionMatrix();
-      }}
-    >
-      <SkillScene skills={[...skills]} />
-    </Canvas>
-  );
+export default function SkillsOrbit3D({ skills, locale = 'en' }: { skills: readonly string[]; locale?: 'ar' | 'en' }) {
+  const [active, setActive] = useState(-1);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+
+  return <Canvas
+    className="skills-3d-canvas"
+    dpr={[1, 1.25]}
+    camera={{ position: [0, 0, 14], fov: 36, near: 0.1, far: 50 }}
+    gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
+    aria-label={locale === 'ar' ? 'مدار ثلاثي الأبعاد للمهارات التقنية' : 'Three dimensional orbit of technical skills'}
+  ><SkillScene skills={[...skills]} active={active} onActiveChange={setActive} reducedMotion={reducedMotion}/></Canvas>;
 }

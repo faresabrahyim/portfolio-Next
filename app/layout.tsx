@@ -1,5 +1,6 @@
 import './globals.css';
 import './project.css';
+import './immersive.css';
 import type { Metadata } from 'next';
 import TvIntro from '@/components/TvIntro';
 
