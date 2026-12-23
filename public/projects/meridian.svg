@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111313"/><stop offset=".58" stop-color="#070808"/><stop offset="1" stop-color="#252016"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#c6a75a" stop-opacity=".28"/><stop offset="1" stop-color="#c6a75a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0ad"/><stop offset=".34" stop-color="#d5b45f"/><stop offset=".72" stop-color="#7d642d"/><stop offset="1" stop-color="#f4dc91"/></linearGradient>
+    <linearGradient id="dial" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#183f38"/><stop offset="1" stop-color="#071511"/></linearGradient>
+    <filter id="shadow" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="30"/></filter>
+  </defs>
+  <rect width="1600" height="900" rx="26" fill="url(#bg)"/>
+  <ellipse cx="1110" cy="455" rx="440" ry="420" fill="url(#glow)"/>
+  <path d="M0 120h1600" stroke="#ffffff18"/>
+  <text x="88" y="77" fill="#e8dfc7" font-family="Georgia,serif" font-size="25" letter-spacing="8">MERIDIAN</text>
+  <text x="1190" y="74" fill="#c1b99f" font-family="Arial,sans-serif" font-size="13" letter-spacing="4">TIMEPIECES　 CRAFT　 HERITAGE</text>
+  <text x="95" y="240" fill="#c6a75a" font-family="Arial,sans-serif" font-size="14" letter-spacing="5">MAISON OF FINE WATCHMAKING · EST. 1908</text>
+  <text x="88" y="350" fill="#f1eee5" font-family="Georgia,serif" font-size="86">Time,</text>
+  <text x="88" y="444" fill="#d6bd7b" font-family="Georgia,serif" font-size="86" font-style="italic">Redefined.</text>
+  <text x="96" y="510" fill="#a6a398" font-family="Arial,sans-serif" font-size="19">A cinematic 3D watch experience,</text>
+  <text x="96" y="542" fill="#a6a398" font-family="Arial,sans-serif" font-size="19">engineered for the long horizon.</text>
+  <rect x="96" y="594" width="240" height="56" rx="28" fill="url(#gold)"/>
+  <text x="126" y="629" fill="#15130e" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="3">EXPLORE COLLECTION</text>
+  <ellipse cx="1110" cy="760" rx="255" ry="44" fill="#000" opacity=".65" filter="url(#shadow)"/>
+  <path d="M1050 178l-45 117 51 78 108-5 50-75-39-116M1055 603l-49 103 71 96h103l60-98-43-101" fill="url(#gold)" stroke="#f4dfa0" stroke-opacity=".55" stroke-width="4"/>
+  <rect x="1264" y="390" width="36" height="94" rx="12" fill="url(#gold)"/>
+  <circle cx="1110" cy="445" r="220" fill="#1c1d1b" stroke="url(#gold)" stroke-width="25"/>
+  <circle cx="1110" cy="445" r="190" fill="url(#dial)" stroke="#d2b76c" stroke-width="3"/>
+  <circle cx="1110" cy="445" r="176" stroke="#ddc67e" stroke-opacity=".55" stroke-width="1"/>
+  <g stroke="#e8dfc3" stroke-width="5" stroke-linecap="round">
+    <path d="M1110 278v22M1110 590v22M943 445h22M1255 445h22M992 327l16 16M1212 547l16 16M1228 327l-16 16M1008 547l-16 16"/>
+  </g>
+  <text x="1110" y="374" fill="#e2d5aa" text-anchor="middle" font-family="Georgia,serif" font-size="22" letter-spacing="4">MERIDIAN</text>
+  <text x="1110" y="516" fill="#c7b574" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" letter-spacing="3">CHRONOMETER</text>
+  <path d="M1110 445l-49-82M1110 445l88 37" stroke="#f3e5b4" stroke-width="8" stroke-linecap="round"/>
+  <path d="M1110 445l-100 112" stroke="#c59f4a" stroke-width="3"/>
+  <circle cx="1110" cy="445" r="13" fill="url(#gold)" stroke="#16221c" stroke-width="4"/>
+  <circle cx="1110" cy="445" r="236" stroke="#f2d987" stroke-opacity=".16" stroke-width="1"/>
+  <path d="M860 720c160 100 350 115 530 10" stroke="#d5b45f" stroke-opacity=".32" stroke-width="2"/>
+  <text x="800" y="834" text-anchor="middle" fill="#8d8879" font-family="Arial,sans-serif" font-size="12" letter-spacing="5">THREE.JS · SCROLL MOTION · LUXURY E-COMMERCE</text>
+</svg>
