@@ -150,6 +150,16 @@ body[data-theme=dark]{--bg:#03050a;--surface:#0c121a;--ink:#f2f6fb;--muted:#98a7
 .portrait-caption strong{color:#ffe18a}
 .portrait-spark{box-shadow:0 0 16px 4px #ffc928;}
 @media(max-width:760px){.portrait-frame{width:min(84%,322px);height:392px;border-radius:165px 165px 22px 22px}.portrait-frame img{object-position:center 26%;transform:translateZ(8px) scale(1.3)}.portrait-frame:hover img{transform:translateZ(8px) scale(1.34)}}
+.portrait-frame{width:min(82%,370px);height:470px;border:1px solid #ffffff52;border-radius:26px;background:#141414;box-shadow:0 42px 100px #0007,0 0 0 1px color-mix(in srgb,var(--lime) 52%,transparent),0 0 55px color-mix(in srgb,var(--lime) 20%,transparent);transform:rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) rotateZ(-2deg) translateZ(42px)}
+.portrait-frame img{display:block;object-fit:cover;object-position:center 28%;transform:translateZ(0) scale(1.16);filter:none}
+.portrait-frame:hover img{transform:translateZ(0) scale(1.2)}
+.portrait-frame:before{content:'';position:absolute;z-index:2;inset:0;border:1px solid #ffffff35;border-radius:inherit;background:linear-gradient(135deg,#ffffff2b,transparent 24%,transparent 72%,#ffc92818);pointer-events:none}
+.portrait-shine{z-index:3;background:linear-gradient(118deg,transparent 20%,#ffffff10 46%,transparent 65%);mix-blend-mode:screen;animation:portrait-glimmer 6s ease-in-out infinite alternate}
+.portrait-caption{z-index:4;inset-inline:12px;bottom:12px;border-radius:12px;background:linear-gradient(110deg,#101114eF,#191712eF);box-shadow:0 10px 28px #0005;transform:translateZ(20px)}
+.portrait-visual:after{content:'';position:absolute;z-index:0;width:min(82%,370px);height:470px;border:1px solid color-mix(in srgb,var(--lime) 62%,transparent);border-radius:26px;background:linear-gradient(145deg,color-mix(in srgb,var(--lime) 12%,transparent),#17130b77);box-shadow:0 30px 70px #0003;transform:translate3d(13px,10px,-28px) rotateY(10deg) rotateZ(2deg);animation:portrait-depth-float 6s ease-in-out infinite}
+@keyframes portrait-depth-float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@media(prefers-reduced-motion:reduce){.portrait-visual:after{animation:none;translate:0 0}}
+@media(max-width:760px){.portrait-frame{width:min(84%,322px);height:392px;border-radius:22px;transform:rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) rotateZ(-1.5deg) translateZ(32px)}.portrait-frame img{object-position:center 28%;transform:translateZ(0) scale(1.18)}.portrait-frame:hover img{transform:translateZ(0) scale(1.22)}.portrait-frame:before{border-radius:inherit}.portrait-visual:after{width:min(84%,322px);height:392px;border-radius:22px;transform:translate3d(9px,8px,-22px) rotateY(8deg) rotateZ(1.5deg)}}
 
 /* Hero typography reacts like a lit, dimensional surface. */
 .hero-copy{perspective:1100px;transform-style:preserve-3d}
