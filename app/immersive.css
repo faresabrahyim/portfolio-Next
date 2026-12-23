@@ -15,16 +15,16 @@
 
 /* Centered Three.js skills wheel with a full readable list below it. */
 .skills-orbit-wrap{position:relative;max-width:1040px;height:555px;margin:0 auto 18px;isolation:isolate}
-.skills-orbit-wrap:before{content:"";position:absolute;z-index:-1;inset:10% 13%;border-radius:50%;background:radial-gradient(ellipse,#b7e96312,transparent 68%);filter:blur(20px);pointer-events:none}
+.skills-orbit-wrap:before{content:"";position:absolute;z-index:-1;inset:10% 13%;border-radius:50%;background:radial-gradient(ellipse,#f5c63c12,transparent 68%);filter:blur(20px);pointer-events:none}
 .skills-orbit-wrap canvas{position:relative!important;z-index:1;width:100%!important;height:100%!important}
-.skills-orbit-halo{position:absolute;left:50%;top:50%;width:min(67vw,690px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #c1f36b10;border-radius:50%;box-shadow:0 0 90px #b7e9630a,inset 0 0 70px #b7e96308;pointer-events:none}
+.skills-orbit-halo{position:absolute;left:50%;top:50%;width:min(67vw,690px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #ffc92810;border-radius:50%;box-shadow:0 0 90px #f5c63c0a,inset 0 0 70px #f5c63c08;pointer-events:none}
 .skills-orbit-caption{position:absolute;z-index:2;inset-inline:0;bottom:21px;display:flex;align-items:center;justify-content:center;gap:11px;color:var(--muted);font:700 8px/1.4 var(--font-sans,Arial,sans-serif);letter-spacing:.16em;text-align:center;pointer-events:none}
 .skills-orbit-caption i{width:23px;height:1px;background:var(--lime);box-shadow:0 0 8px var(--lime)}
-.skill-3d-label{width:max-content;max-width:176px;display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 11px;border:1px solid #b4e96370;border-radius:13px;background:linear-gradient(145deg,#17231df2,#0b1115f2);color:#edf5e4;font:600 10px/1.1 var(--font-sans,Arial,sans-serif);white-space:nowrap;backdrop-filter:blur(12px);cursor:pointer;transition:border-color .24s,box-shadow .24s,background .24s;outline:none}
-.skill-3d-label:hover,.skill-3d-label:focus-visible,.skill-3d-label[aria-pressed=true]{border-color:#d8ff92!important;background:linear-gradient(145deg,#263b20,#0d1716);color:#fff;outline:2px solid #c1f36b;outline-offset:3px}
-.skill-3d-label b{color:#c1f36b;font-size:9px;text-shadow:0 0 12px #c1f36b80}
-.skill-3d-core-label{display:block;padding:10px 14px;border:1px solid #e2ffab70;border-radius:15px;background:linear-gradient(145deg,#263b20f2,#101916f5);box-shadow:0 0 32px #a9df554a,inset 0 1px #fff5;color:#f1f8e8;font:800 11px/1.45 var(--font-sans,Arial,sans-serif);text-align:center;letter-spacing:.08em;white-space:nowrap;pointer-events:none}
-.skill-3d-core-label b{color:#c1f36b;font-size:9px}
+.skill-3d-label{width:max-content;max-width:176px;display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 11px;border:1px solid #f5c63c70;border-radius:13px;background:linear-gradient(145deg,#211b0df2,#0e0d0bf2);color:#edf5e4;font:600 10px/1.1 var(--font-sans,Arial,sans-serif);white-space:nowrap;backdrop-filter:blur(12px);cursor:pointer;transition:border-color .24s,box-shadow .24s,background .24s;outline:none}
+.skill-3d-label:hover,.skill-3d-label:focus-visible,.skill-3d-label[aria-pressed=true]{border-color:#ffe18a!important;background:linear-gradient(145deg,#2a220f,#100f0b);color:#fff;outline:2px solid #ffc928;outline-offset:3px}
+.skill-3d-label b{color:#ffc928;font-size:9px;text-shadow:0 0 12px #ffc92880}
+.skill-3d-core-label{display:block;padding:10px 14px;border:1px solid #ffe18a70;border-radius:15px;background:linear-gradient(145deg,#2a220ff2,#12100af5);box-shadow:0 0 32px #e6ad2d4a,inset 0 1px #fff5;color:#f1f8e8;font:800 11px/1.45 var(--font-sans,Arial,sans-serif);text-align:center;letter-spacing:.08em;white-space:nowrap;pointer-events:none}
+.skill-3d-core-label b{color:#ffc928;font-size:9px}
 
 /* Keep the ambient Three.js scenery behind, not competing with the content. */
 .portfolio-scene{opacity:.34}
