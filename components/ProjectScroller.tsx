@@ -14,7 +14,7 @@ export default function ProjectScroller({ locale, labels }: { locale: Locale; la
   const slidesRef = useRef<Array<HTMLElement | null>>([]);
   const wheelLockRef = useRef(0);
   const activeRef = useRef(0);
-  const activeEnteredAtRef = useRef(0);
+  const finalProjectReadyRef = useRef(false);
   const touchStartRef = useRef<number | null>(null);
   const [active, setActive] = useState(0);
   const [direction, setDirection] = useState<'next' | 'previous'>('next');
@@ -30,7 +30,7 @@ export default function ProjectScroller({ locale, labels }: { locale: Locale; la
     if (nextIndex === activeRef.current) return;
     setDirection(nextIndex > activeRef.current ? 'next' : 'previous');
     activeRef.current = nextIndex;
-    activeEnteredAtRef.current = performance.now();
+    if (nextIndex === items.length - 1) finalProjectReadyRef.current = false;
     setActive(nextIndex);
   };
 
@@ -44,8 +44,8 @@ export default function ProjectScroller({ locale, labels }: { locale: Locale; la
       const next = current + (event.deltaY > 0 ? 1 : -1);
       if (next < 0) return;
       if (next >= items.length) {
-        // Let the final card complete its 3D reveal before normal page scroll can continue.
-        if (event.deltaY > 0 && current === items.length - 1 && performance.now() - activeEnteredAtRef.current < 1050) {
+        // Keep the section pinned until the final card's actual 3D transition has completed.
+        if (event.deltaY > 0 && current === items.length - 1 && !finalProjectReadyRef.current) {
           event.preventDefault();
         }
         return;
@@ -55,8 +55,28 @@ export default function ProjectScroller({ locale, labels }: { locale: Locale; la
       wheelLockRef.current = performance.now();
       goTo(next);
     };
+    const onTransitionEnd = (event: TransitionEvent) => {
+      const slide = event.target;
+      if (!(slide instanceof HTMLElement) || !slide.classList.contains('project-slide')) return;
+      const revealFinished = event.propertyName === 'transform' || (event.propertyName === 'opacity' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (!revealFinished) return;
+      if (slidesRef.current.indexOf(slide) === items.length - 1 && activeRef.current === items.length - 1) {
+        finalProjectReadyRef.current = true;
+      }
+    };
+    const onTouchMove = (event: TouchEvent) => {
+      if (touchStartRef.current !== null && (activeRef.current < items.length - 1 || !finalProjectReadyRef.current)) {
+        event.preventDefault();
+      }
+    };
     showcase.addEventListener('wheel', onWheel, { passive: false });
-    return () => showcase.removeEventListener('wheel', onWheel);
+    showcase.addEventListener('transitionend', onTransitionEnd);
+    showcase.addEventListener('touchmove', onTouchMove, { passive: false });
+    return () => {
+      showcase.removeEventListener('wheel', onWheel);
+      showcase.removeEventListener('transitionend', onTransitionEnd);
+      showcase.removeEventListener('touchmove', onTouchMove);
+    };
   }, [items.length]);
 
   return <div className="project-showcase fade-up" ref={showcaseRef}>
